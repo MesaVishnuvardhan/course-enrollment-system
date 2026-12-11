@@ -28,7 +28,7 @@ public class EnrollmentService {
                 .orElseThrow(() ->
                         new IllegalArgumentException("Course not found"));
     
-        // Checking is Studnet is already enrolled 
+        // Checking is Student is already enrolled 
         if (enrollementRepository.existsByStudent_IdAndCourse_Id(studentId, courseId)) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
@@ -50,4 +50,15 @@ public class EnrollmentService {
     public List<Enrollment> getEnrollmentsByCourseId(Long courseId) {
         return enrollementRepository.findByCourse_Id(courseId);
     }
+
+    public void cancleEnrollement(Long enrollementId){
+        Enrollment enrollement = enrollementRepository.findById(enrollementId)
+        .orElseThrow(() -> new ResponseStatusException(
+            HttpStatus.NOT_FOUND,
+            "Enrollement is not found"
+        ));
+
+        enrollementRepository.delete(enrollement);
+    }
+
 }
